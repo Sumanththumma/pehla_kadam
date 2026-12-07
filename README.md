@@ -1,159 +1,76 @@
-# JobFeed API
+# Job Feed API
 
-A lightweight, Python-powered REST API for discovering fresher-friendly job opportunities through intelligent filtering, data normalization and duplicate detection.
+My submission for the BEEP backend hiring task.
 
-Built as part of the **BEEP Backend Engineering Hiring Assignment**.
+A simple REST API built using Python and FastAPI that filters fresher-friendly jobs from a JSON dataset of 325 job listings.
 
-## Features
+## What I fixed
 
-- Fresher eligibility detection based on minimum experience requirements.
-- Case-insensitive city normalization with city alias support.
-- Duplicate job detection using hash-based lookups.
-- Search by city and job title.
-- Case-insensitive partial keyword matching.
-- Job listings sorted by posting date, newest first.
-- Interactive API documentation powered by Swagger UI.
+- Fixed case-sensitive city normalization and alias handling.
+- Fixed experience parsing to consider the minimum required experience.
+- Fixed case-sensitive duplicate detection.
+
+## What I added
+
+- Search functionality with optional city and role filters.
+- Case-insensitive partial role matching.
+- Sorting jobs by posted date (newest first).
+- REST API endpoints using FastAPI.
+
+I chose FastAPI since the existing codebase was written in Python, allowing me to reuse the existing functions without rewriting the business logic.
 
 ## Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Core business logic |
-| FastAPI | REST API framework |
-| Uvicorn | ASGI server |
-| Pytest | Unit testing |
-| JSON | Data storage |
+Python, FastAPI, Uvicorn and Pytest.
 
-## Project Structure
+## How to run locally
 
-```text
-job-feed/
-├── data/
-│   └── jobs.json
-├── jobfeed/
-│   └── feed.py
-├── tests/
-│   └── test_feed.py
-├── main.py
-├── requirements.txt
-├── NOTES.md
-├── ISSUE.md
-├── .gitignore
-└── README.md
-```
-
-## Getting Started
-
-### 1. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment on Windows:
-
-```bash
-.venv\Scripts\activate
-```
-
-On Linux or macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-### 2. Install dependencies
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Start the server
+Start the server:
 
 ```bash
 python -m uvicorn main:app --reload
 ```
 
-The API will be available at `http://127.0.0.1:8000`.
+The server runs at `http://127.0.0.1:8000`.
 
-## API Reference
-
-### Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | API welcome message |
-| GET | `/jobs` | Retrieve fresher-friendly jobs |
-| GET | `/jobs?city=Pune` | Filter jobs by city |
-| GET | `/jobs?q=analyst` | Search by job title |
-| GET | `/jobs?city=Pune&q=analyst` | Combine city and role filters |
+| GET | `/` | Home route |
+| GET | `/jobs` | Get fresher-friendly jobs |
+| GET | `/jobs?city=Pune` | Filter by city |
+| GET | `/jobs?q=analyst` | Filter by role |
+| GET | `/jobs?city=Pune&q=analyst` | Combined search |
 | GET | `/docs` | Interactive API documentation |
 
-### Query Parameters
-
-| Parameter | Type | Required | Description |
-|---|---|---|---|
-| `city` | String | No | City name or supported alias |
-| `q` | String | No | Partial job title keyword |
-
-### Example Request
-
-```bash
-curl "http://127.0.0.1:8000/jobs?city=Pune&q=analyst"
-```
-
-The endpoint returns a JSON array of matching fresher-friendly jobs, sorted by posting date in descending order.
-
-## Application Architecture
-
-```text
-Client Request
-      |
-      v
-FastAPI Route Handler
-      |
-      v
-Search & Filtering Logic
-      |
-      v
-JSON Response
-```
-
-The API layer is separated from the core business logic to improve maintainability, reusability and independent testing.
-
-## Bug Fixes
-
-- Corrected experience parsing to identify the minimum required experience.
-- Fixed case-sensitive city alias resolution.
-- Improved duplicate detection through normalized comparison keys.
-
-## Testing
-
-Run the original test suite:
+## Running Tests
 
 ```bash
 python -m pytest -q
 ```
 
-The original assignment tests have been retained without modification.
+The original test cases have not been modified.
 
 ## Design Decisions
 
-- Retained JSON-based storage to avoid unnecessary database infrastructure.
-- Used Python sets for efficient duplicate detection.
-- Reused existing functions instead of duplicating business logic.
-- Selected FastAPI for its lightweight architecture and automatic API documentation.
+- Kept the search logic separate from the API routes for better maintainability and testing.
+- Used sets for efficient duplicate detection.
+- Retained JSON storage instead of introducing a database, considering the small dataset.
 
-## AI Usage Disclosure
+## AI Usage
 
-ChatGPT was used for guided implementation, debugging, code examples, technical explanations and code review. The solution was developed iteratively, with an emphasis on understanding the implementation and its underlying engineering concepts.
+Used ChatGPT for implementation guidance, debugging, code snippets and reviewing edge cases.
 
-Additional implementation details are available in `NOTES.md`.
+Representative prompts (summarized from my interactions):
 
-## Author
+- "Identify the root cause of the failing tests and suggest fixes without modifying the existing test cases."
+- "Review my search implementation for logical errors, redundant operations and edge cases while keeping the existing project structure intact."
 
-**Sumanth Thumma**
-
-[GitHub](https://github.com/Sumanththumma)
-
-Built with Python and FastAPI.
+Additional implementation notes can be found in `NOTES.md`.
