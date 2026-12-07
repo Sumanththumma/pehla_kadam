@@ -4,6 +4,9 @@ My submission for the BEEP backend hiring task.
 
 A simple REST API built using Python and FastAPI that filters fresher-friendly jobs from a JSON dataset of 325 job listings.
 
+## deployment
+https://pehlakadambeepdeploy.vercel.app/
+
 ## What I fixed
 
 - Fixed case-sensitive city normalization and alias handling.
