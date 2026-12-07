@@ -1,8 +1,10 @@
-1.ran python -m pytest -q to find 3 assertion errors fixed first one in the normalize_city() method the issue was we were stripping the whitespaces but not converting the city's title into lowercase since, all our keys in the CITY_ALIASES dict are in lowercase.
-
-2.the min_years() method converts the string into lowercase and splits the string to obtain the numbers through regex but we were returning nums[-1] which is the last element of the list instead we could do nums[0] or min(nums) i made it to min(nums)
-
-3.the set in a python takes unique elements but it will read the data case sensitively, so while we were constructing the k in dedupe() method, insted of k = (j["company"], j["title"], j["city"]) -----> k = (j["company"].strip().lower(), j["title"].strip().lower(), j["city"].strip().lower())
-
-4.creating the search() method with parameters jobs, optional city filter, optional role contains(keywords), and for freshers only hence,
-search(jobs, city=None, role_contains=None, fresher_only = True)
+# Notes
+1. Ran `python -m pytest -q` and found 3 assertion errors.
+2. In `normalize_city()`, we were stripping whitespaces but not converting the city name to lowercase, even though all keys in `CITY_ALIASES` are lowercase.
+3. In `min_years()`, we were returning `nums[-1]` instead of the minimum experience. Fixed this by converting the extracted numbers to integers and using `min(nums)`.
+4. In `dedupe()`, the comparison was case-sensitive. Used `.strip().lower()` on company, title and city while constructing the key.
+5. Implemented `search()` with optional city and role filters. Reused `fresher_feed()` when `fresher_only` is True and similar cleaning logic otherwise.
+6. Made role matching case-insensitive and used `sorted()` with a lambda function to return the newest jobs first.
+7. Exposed the search function through FastAPI using optional query parameters.
+8. Decided to retain JSON storage instead of introducing a database since the dataset is small.
+9. Used ChatGPT for implementation guidance, debugging and code review.
